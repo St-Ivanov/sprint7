@@ -123,6 +123,7 @@ func TestCafeSearch(t *testing.T) {
 		"жк",
 	}
 	for _, v := range city {
+		// Формируем URL для всего списка кафе города.
 		url := fmt.Sprintf("/cafe?city=%s", v)
 
 		response := httptest.NewRecorder()
@@ -135,8 +136,9 @@ func TestCafeSearch(t *testing.T) {
 		s := response.Body.String()
 
 		for _, search := range testSlises {
+			// Получаем сколько должен вернуть сервер кафе.
 			want := wantCountSearch(s, search)
-
+			// Формируем URL для списка кафе города по search.
 			url = fmt.Sprintf("/cafe?city=%s&search=%s", v, search)
 
 			responseSearch := httptest.NewRecorder()
